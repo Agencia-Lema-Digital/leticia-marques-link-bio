@@ -71,6 +71,7 @@ STYLE = """
   .bordo .rotulo{color:var(--rosa);}
   .marfim .rotulo{color:var(--bordo-suave);}
   .bordo .titulo,.marfim .titulo,.rosa .titulo{margin-top:12px;}
+  .sobre .titulo{margin-top:0;}
 
   /* botão em pílula */
   .pilula{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-family:var(--f-texto);font-weight:700;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;transition:background-color .2s ease,color .2s ease,transform .2s ease;}
@@ -100,7 +101,7 @@ STYLE = """
   @keyframes revelar{from{opacity:0;transform:scale(1.04);}to{opacity:1;transform:none;}}
 
   /* promessa */
-  .promessa .frase{margin-top:18px;font-family:var(--f-titulo);font-weight:200;font-size:48px;line-height:0.98;letter-spacing:-0.03em;}
+  .promessa .frase{font-family:var(--f-titulo);font-weight:200;font-size:36px;line-height:1.02;letter-spacing:-0.03em;}
   .promessa .complemento{margin-top:10px;font-family:var(--f-titulo);font-weight:200;font-size:32px;line-height:1.05;letter-spacing:-0.03em;color:var(--rosa);}
   .promessa .texto{margin:22px auto 0;max-width:34ch;font-size:14px;line-height:1.65;color:var(--marfim-suave);}
   .promessa .pilula{margin-top:28px;}
@@ -118,7 +119,7 @@ STYLE = """
 
   /* frase de impacto */
   .impacto{padding:72px var(--margem);text-align:center;}
-  .impacto p{font-family:var(--f-titulo);font-weight:200;font-size:clamp(52px,15vw,66px);line-height:0.95;letter-spacing:-0.03em;}
+  .impacto p{font-family:var(--f-titulo);font-weight:300;font-size:clamp(52px,15vw,66px);line-height:0.95;letter-spacing:-0.03em;}
 
   /* feedbacks */
   .feedbacks{padding-left:0;padding-right:0;}
@@ -157,7 +158,7 @@ STYLE = """
   .fatos li{padding:14px 0;border-bottom:1px solid var(--linha-bordo);font-weight:700;line-height:1.45;}
   .fatos .rotulo{display:block;margin-bottom:4px;font-size:10px;}
   .fe{margin-top:28px;font-family:var(--f-titulo);font-weight:300;font-size:28px;line-height:1.15;letter-spacing:-0.02em;}
-  .sobre .pilula{margin-top:26px;}
+  .sobre .pilula{display:flex;width:max-content;margin:32px auto 0;}
 
   /* missão */
   .missao .rotulo{color:var(--bordo);}
@@ -186,7 +187,7 @@ STYLE = """
 
   @media (max-width:360px){
     .titulo{font-size:40px;}
-    .promessa .frase{font-size:42px;}
+    .promessa .frase{font-size:32px;}
     .lateral{width:70px;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -268,7 +269,6 @@ BODY = f"""
 </header>
 
 <section class="secao bordo promessa centro">
-  <p class="rotulo">Minha promessa</p>
   <p class="frase">Marketing bom começa antes do post.</p>
   <p class="complemento">Começa com a sua essência.</p>
   <p class="texto">Antes de pensar em formato, trend ou frequência, eu olho para quem você é, no que você acredita e com quem você quer falar. É daí que nasce o conteúdo que conecta, gera movimento e traz resultado.</p>
@@ -281,7 +281,7 @@ BODY = f"""
   <p class="servicos-intro">Toque no serviço e fale direto comigo no WhatsApp.</p>
   <div class="lista-servicos">
     {servico("Para empresas · Sob proposta", "Agência Lema Digital",
-             "Estratégia, conteúdo, tráfego pago e estrutura comercial para o seu negócio sair do lugar e vender com constância.",
+             "Estratégia, conteúdo, tráfego pago, IA e estrutura comercial para o seu negócio sair do lugar.",
              "Quero uma proposta", WA_AG)}
     {servico("Individual · Sob medida", "Consultoria estratégica",
              "Um olhar para o que vem antes do post: diagnóstico, posicionamento e plano de conteúdo para o seu momento.",
@@ -312,11 +312,10 @@ BODY = f"""
 
 <section class="secao marfim sobre">
   <div class="colagem" aria-hidden="true">
-    <figure class="atras"><img src="{jpg('s_livro.jpg')}" alt=""></figure>
+    <figure class="atras"><img src="{jpg('p_latte.jpg')}" alt=""></figure>
     <span class="disco"></span>
     <figure class="frente"><img src="{jpg('polaroide_sobre.jpg')}" alt=""></figure>
   </div>
-  <p class="rotulo">Quem está por trás</p>
   <h2 class="titulo">Sobre mim</h2>
   <div class="texto">
     <p>Sou jornalista de formação e trabalho com marketing desde 2019. Passei pelo marketing de influência e pelo de conteúdo, e aprendi cedo que post bonito sem direção não sustenta uma marca.</p>
@@ -327,7 +326,6 @@ BODY = f"""
     <li><span class="rotulo">Vendas geradas no digital</span>Mais de R$ 3 milhões</li>
     <li><span class="rotulo">Empresas atendidas pela agência</span>Mais de 50, no Brasil, nos Estados Unidos e em Portugal</li>
   </ul>
-  <p class="fe">Tudo o que construímos é para a glória de Deus.</p>
   <a class="pilula pilula-bordo" href="{WA_GERAL}" target="_blank" rel="noopener">{ZAP}Fale comigo aqui</a>
 </section>
 
