@@ -333,8 +333,7 @@ BODY = f"""
 
 <section class="secao rosa missao centro">
   <p class="rotulo">Minha missão</p>
-  <p class="frase">Ajudar marcas a comunicarem quem são de verdade, com estratégia e excelência, para a glória de Deus.</p>
-  <p class="texto">Marca que conhece a própria essência se posiciona com clareza. E quando a mensagem é clara, o conteúdo gera movimento.</p>
+  <p class="frase">Ajudar marcas a comunicarem quem são de verdade, com estratégia e excelência.</p>
 </section>
 
 <section class="secao bordo resolvo">
@@ -359,7 +358,6 @@ BODY = f"""
 
 <footer class="rodape">
   <p class="rotulo"><b>Letícia Marques</b> // Agência Lema Digital</p>
-  <p class="frase">Feito para a glória de Deus.</p>
   <small>© 2026 Letícia Marques</small>
 </footer>
 
