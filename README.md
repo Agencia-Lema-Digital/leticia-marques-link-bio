@@ -8,8 +8,9 @@ No ar: https://agencia-lema-digital.github.io/leticia-marques-link-bio/
 
 - `index.html`: a página publicada. É um arquivo único, com fotos e fontes embutidas, servido pelo GitHub Pages a partir da branch `main`.
 - `fonte/gerar.py`: gera o `index.html`. Textos, links do WhatsApp, cores e estilos ficam todos aqui.
-- `fonte/fotos/`: fotos da capa, das polaroides, da faixa de café e os prints dos depoimentos (quadrados de 800 px).
-- `fonte/fontes/`: Noto Serif Devanagari Condensed (Light e ExtraLight), Noto Serif Condensed Italic (Light e ExtraLight) e Inter (SemiBold e Bold), todas com licença SIL Open Font License.
+- `fonte/fotos/`: foto do topo, retrato, polaroides, faixa de fotos dos serviços e os prints dos depoimentos (quadrados de 800 px).
+- `fonte/fontes/`: Noto Serif Devanagari Condensed (ExtraLight para títulos e Light para frases menores), com licença SIL Open Font License. O texto corrido usa Arial, que já vem no aparelho.
+- `fonte/sloop/`: as palavras em Sloop Script ("Prazer," e a assinatura) já convertidas em desenho vetorial. O arquivo da fonte não fica no repositório, porque a Sloop é uma fonte paga. Para escrever outra palavra em Sloop, converta a partir do arquivo da fonte no computador da Letícia.
 
 ## Como editar
 
