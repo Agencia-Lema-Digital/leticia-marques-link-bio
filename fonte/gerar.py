@@ -30,7 +30,7 @@ FONTES = {
 WA = "https://wa.me/5585992201110?text="
 WA_GERAL = WA + "Ol%C3%A1%2C%20Let%C3%ADcia%21%20Vim%20pelo%20seu%20link%20da%20bio%20e%20quero%20saber%20mais."
 WA_AG = WA + "Ol%C3%A1%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20uma%20proposta%20da%20Ag%C3%AAncia%20Lema%20Digital."
-WA_GESTAO = WA + "Ol%C3%A1%2C%20Let%C3%ADcia%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20conte%C3%BAdo%20para%20Instagram."
+WA_GESTAO = WA + "Ol%C3%A1%2C%20Let%C3%ADcia%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20conte%C3%BAdo%20para%20redes%20sociais."
 WA_CONS = WA + "Ol%C3%A1%21%20Vim%20pelo%20link%20da%20bio%20e%20quero%20agendar%20uma%20consultoria%20estrat%C3%A9gica."
 
 SETA = '<svg class="seta" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12.5M8.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>'
@@ -119,10 +119,7 @@ STYLE = """
   .destaque{margin-top:36px;padding:30px 22px 32px;background:var(--bordo);color:var(--marfim);}
   .destaque .rotulo{color:var(--rosa);}
   .destaque h3{margin-top:10px;font-family:var(--f-titulo);font-weight:200;font-size:40px;line-height:1;letter-spacing:-0.03em;}
-  .destaque .desc{margin-top:14px;font-size:15px;line-height:1.6;color:var(--marfim-suave);}
-  .incluso{margin-top:28px;}
-  .incluso ul{margin-top:12px;padding:0;list-style:none;border-top:1px solid var(--linha-marfim);}
-  .incluso li{display:grid;grid-template-columns:10px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--linha-marfim);font-size:14px;line-height:1.45;}
+  .destaque .desc{margin-top:14px;font-size:16px;line-height:1.6;color:var(--marfim-suave);}
   .destaque .pilula{margin-top:28px;}
   .lista-servicos{margin-top:12px;}
   .servico{display:block;padding:26px 0 28px;border-bottom:1px solid var(--linha-bordo);}
@@ -219,12 +216,10 @@ STYLE = """
 
     .servicos .cab{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;}
     .servicos-intro{margin:0 0 6px;font-size:16px;justify-self:end;}
-    .destaque{display:grid;grid-template-columns:5fr 6fr;gap:64px;margin-top:48px;padding:56px;}
+    .destaque{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;margin-top:48px;padding:56px;}
+    .destaque .pilula{margin-top:0;}
     .destaque h3{font-size:56px;}
-    .destaque .desc{font-size:16px;max-width:40ch;}
-    .incluso{margin-top:0;}
-    .incluso ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;border-top:0;}
-    .incluso li{border-top:1px solid var(--linha-marfim);border-bottom:0;}
+    .destaque .desc{font-size:18px;}
     .lista-servicos{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:24px;}
     .servico{padding:36px 0 40px;border-bottom:0;border-top:1px solid var(--linha-bordo);}
     .servico h3{font-size:48px;}
@@ -268,20 +263,6 @@ DEPOIMENTOS = [
     ("d4.jpg", "Print de depoimento do cliente Luciano: Estou encantado com tudo que estou vendo, e o site ficou sensacional."),
 ]
 
-INCLUSO = [
-    "Diagnóstico do seu perfil e do seu posicionamento",
-    "Estratégia de marca, branding e o tom de voz da sua comunicação",
-    "Linha editorial e calendário do mês",
-    "Roteiros de Reels, legendas e textos escritos até soarem como você",
-    "Design de carrosséis, posts e capas",
-    "Edição dos seus vídeos",
-    "Pesquisa de tendências e teste de formatos",
-    "Um espaço só seu no ClickUp para acompanhar e aprovar tudo",
-    "Relatório do mês e reunião para decidir os próximos passos",
-    "Suporte diário no WhatsApp, em horário comercial",
-]
-
-
 def prints():
     return "".join(
         f'<button type="button" class="print"><img src="{jpg(f)}" alt="{alt}"></button>'
@@ -297,10 +278,6 @@ def servico(rotulo, nome, desc, cta, link):
       <p class="desc">{desc}</p>
       <span class="pilula pilula-bordo">{cta}{SETA}</span>
     </a>"""
-
-
-def item(texto):
-    return f'<li><span class="ponto" aria-hidden="true"></span><span>{texto}</span></li>'
 
 
 def resolvo(titulo, texto):
@@ -384,15 +361,11 @@ BODY = f"""
 
     <article class="destaque">
       <div>
-        <p class="rotulo">Para empresários e marcas pessoais · Mensal</p>
-        <h3>Gestão de conteúdo para Instagram</h3>
-        <p class="desc">Eu cuido do seu Instagram do começo ao fim: penso a estratégia, crio os conteúdos e acompanho os resultados com você, mês a mês.</p>
-        <a class="pilula pilula-marfim" href="{WA_GESTAO}" target="_blank" rel="noopener">Quero saber mais{SETA}</a>
+        <p class="rotulo">Para empresárias e marcas pessoais</p>
+        <h3>Gestão de conteúdo para redes sociais</h3>
+        <p class="desc">Instagram, TikTok, YouTube e LinkedIn.</p>
       </div>
-      <div class="incluso">
-        <p class="rotulo">O que está incluso</p>
-        <ul>{"".join(item(t) for t in INCLUSO)}</ul>
-      </div>
+      <a class="pilula pilula-marfim" href="{WA_GESTAO}" target="_blank" rel="noopener">Quero saber mais{SETA}</a>
     </article>
 
     <div class="lista-servicos">
