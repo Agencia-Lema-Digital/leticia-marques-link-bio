@@ -213,7 +213,7 @@ STYLE = """
 
     .promessa .frase{font-size:56px;}
     .promessa .complemento{font-size:44px;}
-    .promessa .texto{font-size:16px;}
+    .promessa .texto{max-width:62ch;font-size:17px;}
 
     .metodo .wrap{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center;}
     .metodo .foto{margin:0;}
