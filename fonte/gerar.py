@@ -67,7 +67,9 @@ STYLE = """
 
   /* tipografia */
   .rotulo{font-family:var(--f-texto);font-weight:700;font-size:11px;line-height:16px;letter-spacing:0.16em;text-transform:uppercase;}
-  .titulo{font-family:var(--f-titulo);font-weight:200;font-size:46px;line-height:1;letter-spacing:-0.03em;}
+  .titulo{font-family:var(--f-titulo);font-weight:200;font-size:46px;line-height:1;letter-spacing:-0.03em;text-wrap:balance;}
+  p,li,h3{text-wrap:pretty;}
+  .promessa .frase,.missao .frase,.destaque h3,.servico h3{text-wrap:balance;}
   .bordo .rotulo{color:var(--rosa);}
   .marfim .rotulo,.rosa .rotulo{color:var(--bordo-suave);}
   .rotulo + .titulo{margin-top:12px;}
@@ -132,7 +134,9 @@ STYLE = """
 
   /* frase de impacto */
   .impacto{padding:72px var(--margem);text-align:center;}
-  .impacto p{font-family:var(--f-titulo);font-weight:300;font-size:clamp(52px,15vw,66px);line-height:0.95;letter-spacing:-0.03em;}
+  .frase-sloop{display:block;margin:0 auto;color:var(--bordo);}
+  .so-celular-bloco{width:min(100%,340px);}
+  .so-computador-bloco{display:none;}
 
   /* feedbacks */
   .feedbacks{padding-left:0;padding-right:0;}
@@ -172,6 +176,7 @@ STYLE = """
   .lista-resolvo span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--marfim-suave);}
 
   /* contato */
+  .feedbacks .titulo,.contato .titulo{font-size:clamp(34px,9.6vw,46px);}
   .contato .texto{margin-top:14px;color:var(--bordo-suave);}
   .contato .pilula{margin-top:26px;min-height:54px;padding:0 30px;}
   .assinatura-sloop{display:block;width:230px;margin:40px auto 0;color:var(--bordo);}
@@ -226,7 +231,8 @@ STYLE = """
     .servico p.desc{font-size:15px;max-width:42ch;}
 
     .impacto{padding:120px 48px;}
-    .impacto p{font-size:clamp(80px,8vw,120px);}
+    .so-celular-bloco{display:none;}
+    .so-computador-bloco{display:block;width:min(100%,920px);}
 
     .numeros b{font-size:44px;}
     .numeros span{font-size:13px;}
@@ -346,7 +352,7 @@ BODY = f"""
 </section>
 
 <section class="rosa impacto">
-  <p>O movimento gera resultado.</p>
+  <p><span class="sr">O movimento gera resultado.</span>{sloop("movimento2", "frase-sloop so-celular-bloco")}{sloop("movimento", "frase-sloop so-computador-bloco")}</p>
 </section>
 
 <section class="secao marfim servicos">
@@ -412,11 +418,12 @@ BODY = f"""
       <h2 class="titulo">O que eu resolvo</h2>
     </div>
     <ul class="lista-resolvo">
-      {resolvo("Perfil que não mostra quem você é", "Você entende a sua essência e passa a comunicar isso em cada post.")}
-      {resolvo("Postar sem saber o que dizer", "Linha editorial e planejamento para você saber o que publicar e por quê.")}
-      {resolvo("Perfil parado, sem constância", "Uma rotina de conteúdo possível de manter, com uma equipe junto com você.")}
-      {resolvo("Conteúdo bonito que não vende", "Cada publicação passa a ter um papel no seu negócio.")}
-      {resolvo("Marketing que não vira venda", "Estrutura comercial para transformar contato em cliente.")}
+      {resolvo("Perfil que não mostra o nível do seu trabalho", "Diagnóstico e posicionamento para o seu perfil mostrar quem você é antes da primeira conversa.")}
+      {resolvo("Postar sem saber o que dizer", "Linha editorial e calendário do mês, com um motivo para cada post.")}
+      {resolvo("Texto que não soa como você", "Estratégia de marca e tom de voz, com roteiros e legendas ajustados até parecerem seus.")}
+      {resolvo("Feed sem identidade", "Carrosséis, posts e capas com a cara da sua marca, do primeiro ao último.")}
+      {resolvo("Vídeo gravado que nunca foi ao ar", "Roteiro antes de gravar e edição depois, para o vídeo sair do celular e chegar ao feed.")}
+      {resolvo("Postar sem saber o que funcionou", "Relatório e reunião todo mês para ver o que deu certo e decidir os próximos passos.")}
     </ul>
   </div>
 </section>
@@ -434,6 +441,9 @@ BODY = f"""
   <small>© 2026 Letícia Marques</small>
 </footer>
 """ + SCRIPT
+
+import re as _re
+BODY = _re.sub(r"([^\s<>\"=]{1,40}) ([^\s<>\"=]{1,40})(</(?:p|h2|h3|b|span)>)", r"\1&nbsp;\2\3", BODY.split("<script>")[0]) + "<script>" + BODY.split("<script>",1)[1]
 
 TITLE = "Letícia Marques"
 DESC = "Marketing bom começa antes do post: começa com a sua essência. Letícia Marques, sócia da Agência Lema Digital."
